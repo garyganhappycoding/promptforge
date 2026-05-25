@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge // Minimalist Prompt Architect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">PromptForge<span class="dot">.</span></div>
+        <nav class="nav-links">
+            <button id="nav-workspace-btn" class="nav-btn active">Workspace</button>
+            <button id="nav-library-btn" class="nav-btn">Library</button>
+            <button id="nav-settings-btn" class="icon-btn" title="API Settings">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        
+        <section id="workspace-view" class="view-panel active">
+            
+            <div id="startup-box" class="startup-card">
+                <h2>Create New Prompt Architecture</h2>
+                <p class="subtitle">Give your macro-prompt a clear structural identity template.</p>
+                <div class="input-group">
+                    <input type="text" id="prompt-name-input" placeholder="What is the prompt you want to generate? Type name here..." autocomplete="off">
+                    <button id="start-framework-btn" class="primary-btn">Initialize COSTAR</button>
+                </div>
+            </div>
+
+            <div id="costar-form-container" class="form-card hidden">
+                <div class="form-header">
+                    <button id="back-to-startup" class="text-link-btn">&larr; Change Name</button>
+                    <h3 id="display-prompt-name">Prompt Template: Loading...</h3>
+                </div>
+                
+                <form id="costar-form" class="grid-form">
+                    <div class="form-field">
+                        <label for="field-context"><strong>C</strong>ontext / Background</label>
+                        <textarea id="field-context" placeholder="What is the background environment, business scenario, or project landscape? (e.g., 'I am launching a student study tracker mobile app running locally on Hive...')" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-field required">
+                        <label for="field-objective"><strong>O</strong>bjective / Task</label>
+                        <textarea id="field-objective" placeholder="What precise task or execution target must the AI achieve? (e.g., 'Draft native app placement copy or build a content calendar...')" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="field-style"><strong>S</strong>tyle / Persona Identity</label>
+                        <textarea id="field-style" placeholder="Who is the AI pretending to be? What industry authority should they manifest? (e.g., 'Senior Clinical Psychologist, expert UX writer...')" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="field-tone"><strong>T</strong>one / Emotional Vibe</label>
+                        <input type="text" id="field-tone" placeholder="e.g., Empathetic yet highly objective, structured, witty, razor-sharp clinical prose">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="field-audience"><strong>A</strong>udience Profile</label>
+                        <input type="text" id="field-audience" placeholder="Who is going to consume this end result? (e.g., Pre-university students, tech investors)">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="field-response"><strong>R</strong>esponse Format & Constraints</label>
+                        <textarea id="field-response" placeholder="Structure criteria. Markdown table, clean JSON layout, or specific bullet point constraints?" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="generate-prompt-btn" class="action-btn generate">
+                            <span>Engine Architecture Prompt</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="generation-preview-zone" class="preview-zone hidden">
+                    <div class="divider"></div>
+                    <div class="preview-header">
+                        <h4>Engineered Output Generation Matrix</h4>
+                        <span class="status-indicator processing id="status-text">Ready to Engine</span>
+                    </div>
+                    <div class="output-wrapper">
+                        <textarea id="compiled-output-text" readonly placeholder="Your polished master prompt layout will map here..."></textarea>
+                    </div>
+                    <div class="preview-actions">
+                        <button id="save-prompt-btn" class="action-btn save" disabled>Commit to Library</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="library-view" class="view-panel hidden">
+            <div class="library-header">
+                <h2>Engineered Macro Assets</h2>
+                <p class="subtitle">Your localized suite of modular macro-prompts structured via COSTAR framework.</p>
+            </div>
+            
+            <div id="library-grid" class="block-grid">
+                <div class="empty-state">
+                    <p>No active assets found. Initialize framework structures inside your main workspace setup.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Local Environment Credentials</h3>
+            <p>Your tokens map safely inside local encrypted client storage (`localStorage`). Transactions handle client-to-edge natively.</p>
+            
+            <div class="form-field">
+                <label for="api-provider-select">AI Gateway Target Provider</label>
+                <select id="api-provider-select">
+                    <option value="gemini">Google Gemini API (Recommended Default)</option>
+                    <option value="openai">OpenAI API Ecosystem</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="api-key-input">Active Gateway Secure Key String</label>
+                <input type="password" id="api-key-input" placeholder="AIzaSy... or sk-...">
+            </div>
+            
+            <div class="modal-actions">
+                <button id="close-settings-btn" class="text-link-btn">Cancel</button>
+                <button id="save-settings-btn" class="primary-btn">Save Configurations</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="details-modal" class="modal-overlay hidden">
+        <div class="modal-card wide">
+            <div class="modal-header-row">
+                <h3 id="modal-view-title">Prompt Asset View</h3>
+                <button id="close-details-btn" class="close-icon-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body-split">
+                <div class="modal-block-main">
+                    <label>Engineered Output Prompt Layout</label>
+                    <div class="code-output-container">
+                        <textarea id="modal-compiled-prompt" readonly></textarea>
+                        <button id="modal-copy-btn" class="copy-floating-btn">Copy Dynamic Prompt</button>
+                    </div>
+                </div>
+                
+                <div class="modal-block-sidebar">
+                    <label>Structural Input Audit History</label>
+                    <div id="modal-costar-history" class="history-audit-list">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

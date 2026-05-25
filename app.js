@@ -379,34 +379,50 @@ function initSettingsModal() {
     const saveSettingsBtn = document.getElementById("save-settings-btn");
     const modal = document.getElementById("settings-modal");
     
-    if (!openBtn || !modal) return;
-
-    openBtn.addEventListener("click", openSettingsModal);
-    closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    if (openBtn && modal) {
+        openBtn.addEventListener("click", openSettingsModal);
+    }
     
-    // Close on out-of-bounds clicks
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.add("hidden");
-    });
+    if (closeBtn && modal) {
+        closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    }
+    
+    if (modal) {
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.add("hidden");
+        });
+    }
 
-    saveSettingsBtn.addEventListener("click", () => {
-        const providerSelect = document.getElementById("api-provider-select");
-        const keyInput = document.getElementById("api-key-input");
-        localStorage.setItem("pf_api_provider", providerSelect.value);
-        localStorage.setItem("pf_api_key", keyInput.value.trim());
-        alert("Local hardware network credential variables saved successfully.");
-        modal.classList.add("hidden");
-    });
+    if (saveSettingsBtn) {
+        saveSettingsBtn.addEventListener("click", () => {
+            const providerSelect = document.getElementById("api-provider-select");
+            const keyInput = document.getElementById("api-key-input");
+            if (providerSelect && keyInput) {
+                localStorage.setItem("pf_api_provider", providerSelect.value);
+                localStorage.setItem("pf_api_key", keyInput.value.trim());
+                alert("Local hardware network credential variables saved successfully.");
+                if (modal) modal.classList.add("hidden");
+            }
+        });
+    }
 
-    // Close Details Modal Hook
-    document.getElementById("close-details-btn").addEventListener("click", () => {
-        document.getElementById("details-modal").classList.add("hidden");
-    });
-    document.getElementById("details-modal").addEventListener("click", (e) => {
-        if (e.target === document.getElementById("details-modal")) {
-            document.getElementById("details-modal").classList.add("hidden");
-        }
-    });
+    // Safe Hook for Closing Details Modal
+    const closeDetailsBtn = document.getElementById("close-details-btn");
+    const detailsModal = document.getElementById("details-modal");
+    
+    if (closeDetailsBtn && detailsModal) {
+        closeDetailsBtn.addEventListener("click", () => {
+            detailsModal.classList.add("hidden");
+        });
+    }
+    
+    if (detailsModal) {
+        detailsModal.addEventListener("click", (e) => {
+            if (e.target === detailsModal) {
+                detailsModal.classList.add("hidden");
+            }
+        });
+    }
 }
 
 function openSettingsModal() {
